@@ -41,6 +41,8 @@
   }
 
   async function checkPayAvailable() {
+    // apiBase 未配置（服务端未部署）时，直接返回「支付未开放」，不请求一个不存在的地址。
+    if (!cfg.apiBase) return { wechatConfigured: false };
     const res = await fetch(`${cfg.apiBase}/api/billing/status`);
     if (!res.ok) throw new Error('服务暂时不可用');
     return res.json();
