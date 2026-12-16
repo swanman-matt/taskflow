@@ -6,7 +6,12 @@
  */
 window.TASKFLOW_CONFIG = {
   // 后端 API（apps/server 部署后的公网地址）
-  apiBase: 'http://localhost:3000',
+  // 2026-12-16：已部署到阿里云轻量服务器，见 docs/ops/TaskFlow-服务端公网部署方案.md。
+  // ⚠️ 这是 HTTP 地址：官网是 HTTPS（github.io），浏览器会因「混合内容」拦截 fetch。
+  //    当前微信支付未配置（wechatConfigured:false），购买页本就显示「暂未开放」，不受影响。
+  //    要接通购买页须绑域名 + HTTPS（Certbot/Cloudflare 反代）后改用 https:// 地址。
+  //    服务端 CORS_ORIGINS 已包含 https://swanman-matt.github.io。
+  apiBase: 'http://120.77.36.154:3000',
 
   // Supabase 公开配置（与服务端 / App 用的同一套）
   supabaseUrl: 'https://wwhzxakxxjzzoejfjkxa.supabase.co',
