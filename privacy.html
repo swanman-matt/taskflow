@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>隐私政策 — TaskFlow</title>
+<style>
+  :root{--bg:#fff;--fg:#1f2328;--muted:#6b7280;--border:#e5e7eb;--card:#f7f8fa}
+  @media (prefers-color-scheme: dark){:root{--bg:#1c1c1e;--fg:#f2f2f7;--muted:#9ca3af;--border:#2f3033;--card:#232326}}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 24px 72px}
+  h1{font-size:28px;letter-spacing:-.01em;margin:0 0 6px}
+  .muted{color:var(--muted);font-size:13px}
+  h2{font-size:18px;margin:34px 0 8px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card)}
+  a{color:inherit}
+  code{background:var(--card);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="muted" href="./">← 返回 TaskFlow</a>
+  <h1>隐私政策</h1>
+  <p class="muted">生效日期：2026-12-14</p>
+  <p>TaskFlow（以下简称"我们"）是一款跨端待办事项应用。我们尽量只收集让产品能正常工作的最少数据。</p>
+
+  <h2>一、我们收集什么</h2>
+  <table>
+    <tr><th>数据</th><th>什么时候收集</th><th>用途</th></tr>
+    <tr><td>邮箱地址</td><td>注册 / 登录</td><td>账号身份、重要通知</td></tr>
+    <tr><td>任务内容（标题、备注、日期、标签、清单）</td><td>你创建或同步任务时</td><td>待办功能、多设备同步</td></tr>
+    <tr><td>设备信息（平台、设备标识、最后同步时间）</td><td>登录后</td><td>设备数量限制、安全审计</td></tr>
+    <tr><td>推送令牌</td><td>你开启通知时</td><td>发送任务提醒</td></tr>
+    <tr><td>你输入给「AI 整理」的文本</td><td>仅当你已开通 AI 额度且开启云端整理</td><td>由模型拆分为待办事项</td></tr>
+    <tr><td>订单与授权信息</td><td>你购买时</td><td>发放与核对授权、售后</td></tr>
+  </table>
+  <p>我们不收集通讯录、位置、相册、健康数据，也不接入任何广告 SDK。</p>
+
+  <h2>二、数据存在哪里</h2>
+  <ul>
+    <li><b>云端</b>：使用 Supabase（PostgreSQL）作为后端。</li>
+    <li><b>设备本地</b>：任务会在你的设备上缓存一份 SQLite 数据库，用于离线使用。</li>
+    <li><b>会话凭据</b>：桌面端保存在操作系统钥匙串（macOS Keychain / Windows DPAPI），不以明文落盘。</li>
+  </ul>
+
+  <h2>三、我们如何使用</h2>
+  <ol>
+    <li>提供、维护待办与同步功能；</li>
+    <li>校验购买授权、管理设备数量；</li>
+    <li>在你主动开启时调用第三方模型完成「AI 整理」（只发你输入的文本，不发其他数据）；</li>
+    <li>处理故障、安全审计与客服请求。</li>
+  </ol>
+  <p>我们不会把你的任务内容用于广告、出售给第三方，或用你的内容训练模型。</p>
+
+  <h2>四、第三方服务</h2>
+  <table>
+    <tr><th>服务</th><th>数据</th><th>场景</th></tr>
+    <tr><td>Supabase</td><td>账号与任务数据</td><td>账号、同步、存储</td></tr>
+    <tr><td>模型提供方（OpenAI 兼容接口）</td><td>你输入的文本片段</td><td>仅云端 AI 整理，且需你开通并开启</td></tr>
+    <tr><td>微信支付</td><td>订单号、金额、支付状态</td><td>桌面端购买</td></tr>
+  </table>
+
+  <h2>五、你的权利</h2>
+  <ul>
+    <li><b>导出</b>：桌面端「导出数据」可导出 JSON / Markdown / ICS 全量数据；</li>
+    <li><b>删除</b>：App 内「设置 → 删除账号」会永久删除账号、任务、清单、标签与云端数据；</li>
+    <li><b>撤回同意</b>：AI 云端整理可在设置里随时关闭，关闭后仅使用本地规则解析。</li>
+  </ul>
+
+  <h2>六、儿童</h2>
+  <p>TaskFlow 不面向 13 岁以下（或当地法律规定的未成年人年龄以下）用户。</p>
+
+  <h2>七、联系我们</h2>
+  <p>邮箱：<span id="contact">（请在 config.js 配置 supportEmail）</span></p>
+
+  <h2>八、政策更新</h2>
+  <p>重大变更会在 App 内或邮件通知。继续使用即表示接受更新后的政策。</p>
+</div>
+<script src="config.js"></script>
+<script>
+  const email = window.TASKFLOW_CONFIG?.supportEmail;
+  if (email) document.getElementById('contact').innerHTML = `<a href="mailto:${email}">${email}</a>`;
+</script>
+</body>
+</html>
