@@ -19,8 +19,8 @@ window.TASKFLOW_CONFIG = {
 
   // 下载地址：把安装包上传到对象存储/CDN 后填这里
   downloads: {
-    macArm64: '',
-    windowsX64: '',
+    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.14/TaskFlow-0.2.14-mac-arm64.dmg',
+    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.14/TaskFlow-0.2.14-win-x64-portable.exe',
     iosTestFlight: '',
   },
 
