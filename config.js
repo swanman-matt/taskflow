@@ -22,11 +22,11 @@ window.TASKFLOW_CONFIG = {
 
   // 下载地址：把安装包上传到对象存储/CDN 后填这里
   downloads: {
-    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.15/TaskFlow-0.2.15-mac-arm64.dmg',
-    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.15/TaskFlow-0.2.15-win-x64-portable.exe',
-    androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.16/TaskFlow-0.2.6-android-arm64.apk',
+    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.16-mac-arm64.dmg',
+    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.16-win-x64-portable.exe',
+    androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.7-android-arm64.apk',
     // Android 国内下载源（阿里云服务器，HTTP）；android.html 的二维码和「国内用户」按钮用这个
-    androidCn: 'http://120.77.36.154:3000/downloads/TaskFlow-0.2.6-android-arm64.apk',
+    androidCn: 'http://120.77.36.154:3000/downloads/TaskFlow-0.2.7-android-arm64.apk',
     iosTestFlight: '',
   },
 
