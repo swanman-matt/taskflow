@@ -18,6 +18,7 @@
   };
   bindDownload('dl-mac', dl.macArm64, 'macOS');
   bindDownload('dl-win', dl.windowsX64, 'Windows');
+  bindDownload('dl-android', dl.androidArm64, 'Android');
 
   let token = null;
   let currentKind = 'lifetime';

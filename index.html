@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TaskFlow — 最安静的待办清单</title>
-<meta name="description" content="TaskFlow：Windows 与 Mac 上的待办清单。全局快捷键一秒捕获，屏幕上只留今天这几件，数据和你的时间都在你自己机器上。" />
+<title>TaskFlow — 想到就记下，有空再整理。</title>
+<meta name="description" content="TaskFlow 是最安静的待办清单：电脑前想到什么，一秒丢进收件箱；有空时再决定哪天做、下一步是什么。手机也能记，也能看到电脑上记的事。任务先保存在本机，变化时自动实时同步。" />
 <style>
   :root {
-    --bg: #fff; --fg: #1f2328; --muted: #6b7280; --border: #e5e7eb;
-    --card: #f7f8fa; --accent: #2f6bff; --accent-fg: #fff; --danger: #dc2626;
+    --bg:#fff; --fg:#16181d; --muted:#5f6673; --border:#e6e8ee;
+    --card:#f6f7fa; --soft:#eef2ff; --accent:#2f6bff; --accent-fg:#fff;
+    --danger:#dc2626; --shadow:0 24px 60px -24px rgba(28,39,79,.28);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#1c1c1e; --fg:#f2f2f7; --muted:#9ca3af; --border:#2f3033; --card:#232326; --accent:#5b8cff; }
+    :root { --bg:#141519; --fg:#eef0f5; --muted:#989fab; --border:#2a2d35;
+      --card:#1c1e24; --soft:#1e2740; --accent:#6d95ff; --accent-fg:#0b1020;
+      --shadow:0 24px 60px -24px rgba(0,0,0,.7); }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -19,50 +22,81 @@
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
     line-height:1.65; -webkit-font-smoothing:antialiased; }
   a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-  header.nav { border-bottom:1px solid var(--border); position: sticky; top:0; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); z-index:10; }
-  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:56px; }
-  .brand { font-weight:700; letter-spacing:-.01em; text-decoration:none; }
-  .nav-links { display:flex; gap:20px; font-size:14px; }
+  img { max-width:100%; display:block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.nav { border-bottom:1px solid var(--border); position: sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(14px); }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:58px; }
+  .brand { font-weight:700; letter-spacing:-.02em; text-decoration:none; font-size:17px; }
+  .nav-links { display:flex; gap:22px; font-size:14px; }
   .nav-links a { text-decoration:none; color:var(--muted); }
   .nav-links a:hover { color:var(--fg); }
-  .hero { padding: 88px 0 56px; }
-  .hero h1 { font-size: clamp(34px, 5vw, 52px); line-height:1.15; letter-spacing:-.02em; margin:0 0 16px; }
-  .hero p.sub { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 620px; }
+
+  .hero { padding: 72px 0 32px; }
+  .hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height:1.12; letter-spacing:-.03em; margin:14px 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.sub { font-size: 19px; color: var(--muted); margin: 0 0 30px; max-width: 640px; }
+  .badge { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px;
+    background:var(--soft); color:var(--accent); font-weight:600; }
   .cta { display:flex; gap:12px; flex-wrap:wrap; }
   .btn { appearance:none; border:1px solid var(--border); background:transparent; color:var(--fg);
-    padding:10px 18px; border-radius:8px; font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+    padding:10px 18px; border-radius:10px; font-size:14px; cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; }
   .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-fg); font-weight:600; }
-  .btn:hover { filter: brightness(1.05); }
-  .hero-visual { margin-top: 48px; border:1px solid var(--border); border-radius:14px; background:var(--card); padding: 8px; }
-  .mock { display:grid; grid-template-columns: 200px 1fr 240px; gap: 8px; min-height: 260px; }
-  .mock > div { border-radius:10px; background:var(--bg); border:1px solid var(--border); padding:12px; font-size:12px; }
-  .mock .k { color:var(--muted); font-size:11px; }
-  .mock ul { list-style:none; margin:8px 0 0; padding:0; }
-  .mock li { padding:6px 0; display:flex; gap:8px; align-items:center; }
-  .mock li i { width:13px; height:13px; border:1.5px solid var(--muted); border-radius:50%; display:inline-block; }
-  section { padding: 56px 0; }
-  h2 { font-size: 28px; letter-spacing:-.01em; margin: 0 0 8px; }
-  .section-sub { color: var(--muted); margin: 0 0 32px; }
-  .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { border:1px solid var(--border); border-radius:12px; padding:20px; background:var(--card); }
+  .btn:hover { filter: brightness(1.06); }
+
+  /* 真实界面截图装进窗口框 */
+  .window { margin-top: 44px; border:1px solid var(--border); border-radius:16px; overflow:hidden;
+    background:var(--card); box-shadow: var(--shadow); }
+  .window-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--border);
+    font-size:12px; color:var(--muted); }
+  .window-bar i { width:10px; height:10px; border-radius:50%; background:var(--border); display:inline-block; }
+  .window img { width:100%; height:auto; }
+  figcaption { font-size:12px; color:var(--muted); padding:10px 14px; }
+
+  section { padding: 64px 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); letter-spacing:-.02em; margin: 0 0 8px; }
+  .section-sub { color: var(--muted); margin: 0 0 36px; font-size:16px; }
+
+  .scene { display:grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items:center; margin: 56px 0; }
+  .scene:nth-child(even) .scene-text { order: 2; }
+  .scene .step { font-size:12px; letter-spacing:.08em; color:var(--accent); font-weight:700; text-transform:uppercase; }
+  .scene h3 { font-size: 24px; letter-spacing:-.01em; margin: 6px 0 10px; }
+  .scene p { color: var(--muted); margin: 0 0 14px; }
+  .scene ul { list-style:none; padding:0; margin:0; font-size:14px; color:var(--fg); }
+  .scene li { padding: 4px 0; }
+  .scene li::before { content:'—'; color:var(--accent); margin-right:8px; }
+  .scene figure { margin:0; }
+  .scene .window { margin-top:0; }
+  kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border:1px solid var(--border);
+    border-bottom-width:2px; border-radius:5px; padding:1px 6px; background:var(--card); }
+
+  .sync-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { border:1px solid var(--border); border-radius:14px; padding:22px; background:var(--card); }
   .card h3 { margin:0 0 6px; font-size:16px; }
   .card p { margin:0; color:var(--muted); font-size:14px; }
+  .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
   .grid-2 { display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; }
-  .price-card { border:1px solid var(--border); border-radius:14px; padding:24px; }
+  .price-card { border:1px solid var(--border); border-radius:16px; padding:26px; }
   .price { font-size:34px; font-weight:700; letter-spacing:-.02em; margin:8px 0 4px; }
   .price small { font-size:14px; font-weight:400; color:var(--muted); }
   .plan ul { list-style:none; padding:0; margin:16px 0 20px; font-size:14px; }
   .plan li { padding:5px 0; display:flex; gap:8px; }
   .plan li::before { content:'✓'; color:var(--accent); }
   .muted { color:var(--muted); }
-  .badge { font-size:11px; padding:2px 8px; border-radius:999px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); font-weight:600; }
+  .note { font-size:13px; color:var(--muted); }
+  .note.err { color: var(--danger); }
+  .dl-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; }
+  .dl-grid h3 { font-size:16px; margin:0 0 4px; }
+  .dl-grid p { margin:0 0 14px; font-size:13px; }
   .faq details { border-bottom:1px solid var(--border); padding:14px 0; }
   .faq summary { cursor:pointer; font-weight:600; }
   .faq p { color:var(--muted); margin:10px 0 0; font-size:14px; }
   footer { border-top:1px solid var(--border); padding:28px 0 44px; color:var(--muted); font-size:13px; }
   .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-  /* 购买弹层 */
+
+  /* 购买弹层（买 buy.js 依赖的 id 不变） */
   .overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:50; padding:24px; }
   .overlay.open { display:flex; }
   .dialog { width: min(460px, 100%); max-height: 88vh; overflow-y:auto; background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:22px; }
@@ -70,15 +104,20 @@
   .dialog .close { float:right; border:none; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; }
   .field { display:flex; flex-direction:column; gap:6px; margin:12px 0; font-size:13px; }
   .field input { border:1px solid var(--border); background:var(--card); color:var(--fg); border-radius:8px; padding:9px 10px; font-size:14px; }
-  .note { font-size:13px; color:var(--muted); }
-  .note.err { color: var(--danger); }
   .qr { display:block; margin: 14px auto; width: 200px; height: 200px; border-radius:8px; background:#fff; }
   .code { font-family: ui-monospace, monospace; font-size:15px; padding:10px 12px; border:1px dashed var(--border); border-radius:8px; background:var(--card); text-align:center; letter-spacing:.04em; }
   .hide { display:none !important; }
-  @media (max-width: 760px) {
-    .grid-3, .grid-2, .mock { grid-template-columns: 1fr; }
-    .mock > div:nth-child(1), .mock > div:nth-child(3) { display:none; }
+
+  @media (max-width: 860px) {
+    .scene { grid-template-columns: 1fr; gap: 20px; margin: 40px 0; }
+    .scene:nth-child(even) .scene-text { order: 0; }
+    .sync-grid, .grid-3 { grid-template-columns: 1fr; }
+    .dl-grid { grid-template-columns: repeat(2, 1fr); }
     .nav-links { display:none; }
+  }
+  @media (max-width: 560px) {
+    .dl-grid, .grid-2 { grid-template-columns: 1fr; }
+    section { padding: 44px 0; }
   }
 </style>
 </head>
@@ -87,7 +126,8 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top">TaskFlow</a>
     <nav class="nav-links">
-      <a href="#features">功能</a>
+      <a href="#how">怎么用</a>
+      <a href="#sync">同步</a>
       <a href="#pricing">价格</a>
       <a href="#download">下载</a>
       <a href="#faq">常见问题</a>
@@ -98,33 +138,108 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="badge">Windows · macOS · iOS</span>
-    <h1>把今天该做的事，<br />摆在屏幕上。</h1>
-    <p class="sub">TaskFlow 是最安静的待办清单。全局快捷键一秒捕获，浮窗只留今天这几件，数据和你的时间都在你自己机器上。</p>
+    <span class="badge">Windows · macOS · Android · iPhone · 版本 0.2.15</span>
+    <h1>想到就记下，<br /><em>有空再整理。</em></h1>
+    <p class="sub">在电脑前突然想到一件事，按一下快捷键丢进收件箱；忙完了坐下来，再决定哪天做、下一步是什么。手机上也能记，也能看到电脑上写下的。</p>
     <div class="cta">
-      <a class="btn primary" href="#download">下载桌面版</a>
-      <a class="btn" href="#pricing">查看价格</a>
+      <a class="btn primary" href="#download">下载 TaskFlow</a>
+      <a class="btn" href="#how">看看怎么用</a>
     </div>
-    <div class="hero-visual">
-      <div class="mock">
-        <div><div class="k">收集箱</div><ul><li><i></i>回邮件</li><li><i></i>买牛奶</li><li><i></i>约牙医</li></ul></div>
-        <div><div class="k">今天</div><ul><li><i></i>交周报</li><li><i></i>把报价单发给王总</li></ul><div class="k" style="margin-top:14px">计划 · 明天</div><ul><li><i></i>准备评审材料</li></ul></div>
-        <div><div class="k">浮窗</div><ul><li><i></i>交周报 <span class="k">09:00</span></li><li><i></i>把报价单发给王总</li></ul></div>
+    <figure class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>TaskFlow — 今天</span></div>
+      <img src="shots/today.png" width="2200" height="1440"
+        alt="TaskFlow 桌面端「今天」界面：按日期分组的待办任务，右侧显示所属项目与计划时间" />
+      <figcaption>真实界面截图（桌面端 0.2.15，任务为示例内容）</figcaption>
+    </figure>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>一天里，它这样用</h2>
+      <p class="section-sub">从「随手记一下」到「坐下来理清楚」再到「按计划做完」——每一步只做一件事。</p>
+
+      <article class="scene">
+        <div class="scene-text">
+          <div class="step">01 · 在电脑前</div>
+          <h3>想到什么，先记下再说</h3>
+          <p>正在写文档、开会、浏览网页，忽然想起要回个电话、还没买牛奶。不用切到某个 App 里找输入框：按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>（Mac 是 <kbd>⌘</kbd><kbd>⇧</kbd><kbd>T</kbd>），敲一句话，回车——任务直接进了「收件箱」。</p>
+          <ul>
+            <li>不用先想分类，也不用先定日期</li>
+            <li>记完接着做手上的事，不被打断</li>
+            <li>写「明天把报价单发给王总」这样的句子，日期会自动识别</li>
+          </ul>
+        </div>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>TaskFlow — 收件箱</span></div>
+          <img src="shots/inbox.png" width="2200" height="1440" loading="lazy"
+            alt="TaskFlow 收件箱界面：尚未安排时间的任务列表，标注所属项目" />
+          <figcaption>收件箱：还没决定「什么时候做」的事，先放这里</figcaption>
+        </figure>
+      </article>
+
+      <article class="scene">
+        <div class="scene-text">
+          <div class="step">02 · 坐下来时</div>
+          <h3>有空了，把收件箱过一遍</h3>
+          <p>喝口水，打开收件箱，一条一条看：这件事今天做？定个日期？还是只是「某天」想做？点开任务，补上下一步动作、归到「工作」或「家庭」，设好计划日期——它就离开了收件箱。</p>
+          <ul>
+            <li>「计划」是打算哪天做，「截止」是必须哪天前做完，两件事分开</li>
+            <li>收件箱清空的时候，脑子也清空了</li>
+            <li>没想好的就留在「某天」，不占今天的视线</li>
+          </ul>
+        </div>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>TaskFlow — 今天</span></div>
+          <img src="shots/today.png" width="2200" height="1440" loading="lazy"
+            alt="TaskFlow 今天视图：今天要做的任务、计划时间与所属项目" />
+          <figcaption>安排好日期的任务，到了那天自动出现在「今天」</figcaption>
+        </figure>
+      </article>
+
+      <article class="scene">
+        <div class="scene-text">
+          <div class="step">03 · 出门在外</div>
+          <h3>手机上也能记，也能看到电脑上的事</h3>
+          <p>走在路上、在地铁里想到一件事，掏出手机随手记下。打开手机上的 TaskFlow，电脑上记下的「收件箱」和「今天」也在那里——刚才在会上想到的那件事，路上就能接着安排。</p>
+          <ul>
+            <li>Android 安装包已开放下载；iPhone 通过 TestFlight 内测</li>
+            <li>手机和电脑看到的是同一份任务</li>
+            <li>断网时也能记，有网了自动补同步</li>
+          </ul>
+        </div>
+        <figure class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>TaskFlow — 同步</span></div>
+          <img src="shots/inbox.png" width="2200" height="1440" loading="lazy"
+            alt="TaskFlow 收件箱示例界面" />
+          <figcaption>电脑上记的，手机上同样能看到</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section id="sync" style="background:var(--card)">
+    <div class="wrap">
+      <h2>先存在本机，变化时立刻同步</h2>
+      <p class="section-sub">任务不是「先发服务器再等它回来」，而是先写进你自己的设备。所以网络差、断网、切换设备都不会让它「看起来丢了」。</p>
+      <div class="sync-grid">
+        <div class="card"><h3>① 写入本机</h3><p>每条任务的新增、完成、修改、删除，都先保存在设备本地。断网也能记；打开 App 立刻能看到，不等网络。</p></div>
+        <div class="card"><h3>② 状态变化就上云</h3><p>改动进入同步队列，联网后立刻推送到服务端；服务端按顺序记录每一次变化。失败会自动重试，离线太久也会补上。</p></div>
+        <div class="card"><h3>③ 秒级下发到其他设备</h3><p>服务端收到变化后，通过 Supabase Realtime 通知其他终端，对方马上拉取增量——通常 1 秒左右。另有 15 秒轮询兜底，订阅掉线也不漏。</p></div>
       </div>
     </div>
-  </div>
+  </section>
 
   <section id="features">
     <div class="wrap">
-      <h2>少即是多</h2>
+      <h2>还有这些</h2>
       <p class="section-sub">没有看板、没有甘特图、没有协作通知。只有你今天要做的事。</p>
       <div class="grid-3">
-        <div class="card"><h3>一秒捕获</h3><p>⌘⇧Space 随时唤起。自然语言：「周五前把报价单发给王总 #工作」自动拆出截止日、标题和标签。</p></div>
-        <div class="card"><h3>桌面浮窗</h3><p>把「今天」变成屏幕上的一块物件，不用打开 App 也知道下一步做什么。可调透明度、贴边收起。</p></div>
-        <div class="card"><h3>多端同步</h3><p>Windows、Mac、iPhone 实时同步；同一局域网下会更快。离线也能记，联网自动补同步。</p></div>
-        <div class="card"><h3>双时间轴</h3><p>「打算哪天做」和「必须哪天前完成」是两件事。逾期会变红并浮到计划顶部。</p></div>
-        <div class="card"><h3>数据是你的</h3><p>随时导出 JSON / Markdown / 日历 ICS。不用账号也能本地使用；删除账号一键清空云端。</p></div>
-        <div class="card"><h3>AI 整理（可选）</h3><p>本地规则免费、离线可用；开通 AI 额度包后，长段乱糟糟的话交给模型拆成待办。</p></div>
+        <div class="card"><h3>桌面浮窗</h3><p>把「今天」变成屏幕上一块置顶的小物件，可调透明度。不用打开 App 也知道下一步做什么。</p></div>
+        <div class="card"><h3>双时间轴</h3><p>「打算哪天做」和「必须哪天前完成」分开管。逾期会标红并浮到计划顶部。</p></div>
+        <div class="card"><h3>数据是你的</h3><p>随时导出 JSON 全量备份、Markdown、日历 ICS。不用账号也能本地使用；删除账号一键清空云端数据。</p></div>
+        <div class="card"><h3>AI 整理（可选）</h3><p>本地规则免费、离线可用；开通额度包后，长段乱糟糟的话交给云端模型拆成待办。</p></div>
+        <div class="card"><h3>项目与标签</h3><p>「工作」「家庭」分项目，标签跨项目归拢。视图只有六个，不多不少。</p></div>
+        <div class="card"><h3>一次买断</h3><p>不订阅、不锁数据。¥99 永久授权，含 50 次云端 AI 额度。AI 用完可以再买，不影响主功能。</p></div>
       </div>
     </div>
   </section>
@@ -139,8 +254,8 @@
           <div class="price">¥99 <small>一次性</small></div>
           <div class="muted" style="font-size:13px">永久授权 · 含 50 次 AI 额度</div>
           <ul>
-            <li>Windows / macOS 全功能</li>
-            <li>多端同步（最多 3 台设备）</li>
+            <li>Windows / macOS / 手机 全功能</li>
+            <li>多端同步 · 最多 3 台设备</li>
             <li>浮窗、自然语言解析、重复任务、日历同步</li>
             <li>导出 JSON / Markdown / ICS</li>
             <li>赠送 50 次云端 AI 整理</li>
@@ -160,29 +275,48 @@
           <button class="btn" id="buy-ai" disabled title="AI 额度包即将开放">即将开放</button>
         </div>
       </div>
-      <p class="note" style="margin-top:14px">已有激活码？打开 App → 设置 → 激活码 兑换。</p>
+      <p class="note" style="margin-top:14px">在线支付尚未开放。已有激活码？打开 App → 设置 → 兑换激活码。</p>
     </div>
   </section>
 
   <section id="download">
     <div class="wrap">
       <h2>下载</h2>
-      <p class="section-sub">当前版本 0.2.4。macOS 首次打开如提示未验证，右键 → 打开。</p>
-      <div class="grid-3">
-        <div class="card"><h3>macOS（Apple Silicon）</h3><p class="muted">.dmg · 93 MB</p><a class="btn" id="dl-mac" href="#" target="_blank" rel="noopener">下载 macOS 版</a></div>
-        <div class="card"><h3>Windows</h3><p class="muted">便携版 · 免安装</p><a class="btn" id="dl-win" href="#" target="_blank" rel="noopener">下载 Windows 版</a></div>
-        <div class="card"><h3>iPhone</h3><p class="muted">TestFlight · 即将开放</p><span class="btn" style="opacity:.6;cursor:default">即将开放</span></div>
+      <p class="section-sub">当前版本 <strong>0.2.15</strong>。全部免费下载安装，激活后解锁全部功能。</p>
+      <div class="dl-grid">
+        <div class="card">
+          <h3>Windows</h3>
+          <p class="muted">10 / 11 · x64 · 便携版（免安装）<br />71 MB</p>
+          <a class="btn" id="dl-win" href="#" target="_blank" rel="noopener">下载 Windows 版</a>
+        </div>
+        <div class="card">
+          <h3>macOS</h3>
+          <p class="muted">Apple Silicon · dmg<br />93 MB</p>
+          <a class="btn" id="dl-mac" href="#" target="_blank" rel="noopener">下载 macOS 版</a>
+        </div>
+        <div class="card">
+          <h3>Android</h3>
+          <p class="muted">7.0+ · arm64 · APK<br />31 MB</p>
+          <a class="btn" id="dl-android" href="#" target="_blank" rel="noopener">下载 Android 版</a>
+        </div>
+        <div class="card">
+          <h3>iPhone</h3>
+          <p class="muted">iOS 16+ · TestFlight 内测<br />即将开放</p>
+          <span class="btn" style="opacity:.6;cursor:default">即将开放</span>
+        </div>
       </div>
+      <p class="note" style="margin-top:16px">Windows 首次运行若弹 SmartScreen → 更多信息 → 仍要运行；macOS 首次打开若提示未验证 → 右键 → 打开；Android 安装需允许「安装未知来源应用」。安装包未做商业代码签名。</p>
     </div>
   </section>
 
   <section id="faq" class="faq">
     <div class="wrap">
       <h2>常见问题</h2>
-      <details><summary>和 Things 3 比有什么不同？</summary><p>Things 只支持 Apple 设备，TaskFlow 支持 Windows；浮窗是 TaskFlow 独有的；也提供更便宜的一次性买断和可选 AI 整理。</p></details>
-      <details><summary>不联网能用吗？</summary><p>可以。任务先写本地，离线时进 outbox，联网后自动同步到云端。AI 云端整理离线时自动回落到本地规则，不会报错。</p></details>
-      <details><summary>买断之后还要付费吗？</summary><p>不需要。买断含全部本地功能和多端同步，并赠送 50 次 AI 额度。AI 额度用完可以单独购买额度包，不买也不影响主功能。</p></details>
-      <details><summary>数据能带走吗？</summary><p>可以。桌面端「导出数据」支持 JSON 全量备份、Markdown、日历 ICS；在「设置 → 删除账号」会永久删除云端数据。</p></details>
+      <details><summary>和 Things 3 比有什么不同？</summary><p>Things 只支持 Apple 设备，TaskFlow 支持 Windows 和 Android；浮窗是 TaskFlow 的；也提供一次买断和可选 AI 整理。</p></details>
+      <details><summary>不联网能用吗？</summary><p>可以。任务先写本地，离线时进同步队列，联网后自动补传。云端 AI 整理离线时自动回落到本地规则，不会报错。</p></details>
+      <details><summary>多台设备的同步有多快？</summary><p>一台设备改动后，服务端收到写入会通过 Realtime 通知其他设备，对方马上拉取增量，通常 1 秒左右。另有 15 秒轮询兜底，实时连接断开时也不会漏。</p></details>
+      <details><summary>买断之后还要付费吗？</summary><p>不需要。买断含全部功能和多端同步，并赠送 50 次 AI 额度。AI 额度用完可以单独购买额度包，不买也不影响主功能。</p></details>
+      <details><summary>数据能带走吗？</summary><p>可以。桌面端「导出数据」支持 JSON 全量备份、Markdown、日历 ICS；「设置 → 删除账号」会永久删除云端数据。</p></details>
     </div>
   </section>
 </main>
