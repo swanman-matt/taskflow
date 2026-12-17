@@ -93,6 +93,15 @@
   .faq details { border-bottom:1px solid var(--border); padding:14px 0; }
   .faq summary { cursor:pointer; font-weight:600; }
   .faq p { color:var(--muted); margin:10px 0 0; font-size:14px; }
+
+  .phone-mock { width: 260px; margin: 0 auto; border: 10px solid #1b1d22; border-radius: 36px; background: #fff; color: #16181d;
+    padding: 28px 16px 22px; position: relative; box-shadow: var(--shadow); font-size: 12.5px; }
+  .phone-notch { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:80px; height:14px; border-radius:10px; background:#1b1d22; }
+  .phone-title { font-weight:700; font-size:15px; margin-bottom:8px; }
+  .phone-task { display:flex; align-items:flex-start; gap:8px; padding:7px 0; border-bottom:1px solid #eef0f4; line-height:1.5; }
+  .phone-task small { color:#8a919e; margin-left:auto; white-space:nowrap; }
+  .pb { width:13px; height:13px; border:1.5px solid #8a919e; border-radius:50%; flex:0 0 13px; margin-top:2px; }
+  .phone-cap { font-size:11px; color:#8a919e; padding-top:14px; text-align:center; }
   footer { border-top:1px solid var(--border); padding:28px 0 44px; color:var(--muted); font-size:13px; }
   .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
 
@@ -207,12 +216,17 @@
             <li>断网时也能记，有网了自动补同步</li>
           </ul>
         </div>
-        <figure class="window">
-          <div class="window-bar"><i></i><i></i><i></i><span>TaskFlow — 同步</span></div>
-          <img src="shots/inbox.png" width="2200" height="1440" loading="lazy"
-            alt="TaskFlow 收件箱示例界面" />
-          <figcaption>电脑上记的，手机上同样能看到</figcaption>
-        </figure>
+        <div class="phone-mock" aria-label="手机端界面示意">
+          <div class="phone-notch"></div>
+          <div class="phone-title">收件箱</div>
+          <div class="phone-task"><span class="pb"></span>给王总回电话，确认周五评审时间</div>
+          <div class="phone-task"><span class="pb"></span>查一下去成都的机票</div>
+          <div class="phone-task"><span class="pb"></span>预约牙医复查</div>
+          <div class="phone-title" style="margin-top:22px">今天</div>
+          <div class="phone-task"><span class="pb"></span>整理下周产品评审的材料 <small>14:30</small></div>
+          <div class="phone-task"><span class="pb"></span>买牛奶和鸡蛋 <small>18:30</small></div>
+          <div class="phone-cap">手机端界面示意 · 与桌面端同一份任务</div>
+        </div>
       </article>
     </div>
   </section>
