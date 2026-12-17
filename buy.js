@@ -12,13 +12,14 @@
   const dl = cfg.downloads || {};
   const bindDownload = (id, url, label) => {
     const el = $(id);
+    if (!el) return; // 该下载入口可能改成了站内页面（Android → android.html），不在这里绑定
     if (!url) { el.textContent = '即将开放'; el.removeAttribute('href'); el.style.opacity = '.6'; return; }
     el.href = url;
     el.title = label;
   };
   bindDownload('dl-mac', dl.macArm64, 'macOS');
   bindDownload('dl-win', dl.windowsX64, 'Windows');
-  bindDownload('dl-android', dl.androidArm64, 'Android');
+  // Android 走 android.html（扫码页，分国内/海外两个源），不在首页直接绑定 APK 地址
 
   let token = null;
   let currentKind = 'lifetime';
