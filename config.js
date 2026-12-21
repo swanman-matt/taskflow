@@ -6,15 +6,11 @@
  */
 window.TASKFLOW_CONFIG = {
   // 后端 API（apps/server 部署后的公网地址）
-  // 2026-12-16：已部署到阿里云轻量服务器，见 docs/ops/TaskFlow-服务端公网部署方案.md。
-  // ⚠️ 这是 HTTP 地址：官网是 HTTPS（github.io），浏览器会因「混合内容」拦截 fetch。
-  //    当前微信支付未配置（wechatConfigured:false），购买页本就显示「暂未开放」，不受影响。
-  //    要接通购买页须绑域名 + HTTPS（Certbot/Cloudflare 反代）后改用 https:// 地址。
-  //    服务端 CORS_ORIGINS 已包含 https://swanman-matt.github.io。
-  // 服务端已部署在 http://120.77.36.154:3000（HTTP）。官网是 HTTPS，浏览器会拦截
-  // 混合内容请求，所以这里先留空（购买页显示「在线支付暂未开放」）。
-  // 配好域名 + HTTPS 反代后再填回 https 地址。
-  apiBase: '',
+  // 2026-12-21：已迁韩国首尔节点（43.108.50.171），jotanytime.com 解析到该节点并启用
+  // Let's Encrypt HTTPS（有效期至 2027-03-21，自动续期）。见 docs/ops/韩国节点部署记录-2026-12-21.md。
+  // 服务端 CORS_ORIGINS 已含 https://jotanytime.com 与 https://swanman-matt.github.io。
+  // 微信支付仍未配置（wechatConfigured:false），购买页继续显示「在线支付暂未开放」。
+  apiBase: 'https://jotanytime.com',
 
   // Supabase 公开配置（与服务端 / App 用的同一套）
   supabaseUrl: 'https://wwhzxakxxjzzoejfjkxa.supabase.co',
@@ -25,8 +21,9 @@ window.TASKFLOW_CONFIG = {
     macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.16-mac-arm64.dmg',
     windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.16-win-x64-portable.exe',
     androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.7-android-arm64.apk',
-    // Android 国内下载源（阿里云服务器，HTTP）；android.html 的二维码和「国内用户」按钮用这个
-    androidCn: 'http://120.77.36.154:3000/downloads/TaskFlow-0.2.7-android-arm64.apk',
+    // Android 国内下载源：2026-12-21 起指向韩国节点 HTTPS（原国内 HTTP 地址已停用）；
+    // android.html 的二维码和「国内用户」按钮用这个。APK SHA256 397560fb…a284，Range 206 已验证。
+    androidCn: 'https://jotanytime.com/downloads/TaskFlow-0.2.7-android-arm64.apk',
     iosTestFlight: '',
   },
 
