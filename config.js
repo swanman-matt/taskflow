@@ -16,14 +16,15 @@ window.TASKFLOW_CONFIG = {
   supabaseUrl: 'https://wwhzxakxxjzzoejfjkxa.supabase.co',
   supabaseAnonKey: 'sb_publishable_8DQAyhzAhhsiORoqYWvyqQ_qCiWSxrc',
 
-  // 下载地址：把安装包上传到对象存储/CDN 后填这里
+  // 下载地址：Windows / macOS 桌面端 0.2.27，Android 0.2.7；三端均统一 Jotbee 命名与图标
   downloads: {
-    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.16-mac-arm64.dmg',
-    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.16-win-x64-portable.exe',
-    androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.17/TaskFlow-0.2.7-android-arm64.apk',
-    // Android 国内下载源：2026-12-21 起指向韩国节点 HTTPS（原国内 HTTP 地址已停用）；
-    // android.html 的二维码和「国内用户」按钮用这个。APK SHA256 397560fb…a284，Range 206 已验证。
-    androidCn: 'https://jotanytime.com/downloads/TaskFlow-0.2.7-android-arm64.apk',
+    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.27/Jotbee-0.2.27-mac-arm64.dmg',
+    macX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.27/Jotbee-0.2.27-mac-x64.dmg',
+    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.27/Jotbee-0.2.27-win-x64-portable.exe',
+    androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.27/Jotbee-0.2.7-android-arm64.apk',
+    // Android 国内下载源：韩国节点 HTTPS；android.html 的二维码和「国内用户」按钮用这个。
+    // APK 与海外源为同一文件，SHA256 397560fb…a284，Range 206 已验证。
+    androidCn: 'https://jotanytime.com/downloads/Jotbee-0.2.7-android-arm64.apk',
     iosTestFlight: '',
   },
 
