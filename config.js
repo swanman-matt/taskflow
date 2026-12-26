@@ -1,5 +1,5 @@
 /**
- * TaskFlow 官网配置（改这里，不用改页面）。
+ * jotanytime 官网配置（改这里，不用改页面）。
  *
  * 部署后把 API_BASE 改成你的公网服务地址（例如 https://api.taskflow.app），
  * 并把站点域名加进服务端的 CORS_ORIGINS。

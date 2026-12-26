@@ -85,7 +85,7 @@
           note.textContent = '支付成功。';
         } else if (o.kind === 'ai_addon') {
           $('buy-code').textContent = 'AI 额度已到账';
-          $('buy-code-hint').textContent = '回到 TaskFlow 设置页刷新即可看到剩余次数。';
+          $('buy-code-hint').textContent = '回到 jotanytime 设置页刷新即可看到剩余次数。';
           note.textContent = '支付成功。';
         } else {
           note.textContent = '支付成功，但未拿到激活码，请联系我们。';
