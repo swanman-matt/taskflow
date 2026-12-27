@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>jotanytime — 随手记，回头整理，落计划</title>
-<meta name="description" content="jotanytime 随手记：语音或文字随时随地先记下来，回头再整理成计划；说了时间，创建时自动落好计划不用手选。多端同步，不漏一件事。支持 Windows、macOS、Android。" />
+<title>jotanytime — 脑子用来想事，别用来记事</title>
+<meta name="description" content="开会、开车、做饭时突然想起的事，说一句就记下来；说了时间，创建时自动建好日程。回头整理，到点提醒，多端同步，重要的事一件都不漏。免费试用 30 天。" />
 <meta name="theme-color" content="#2f6bff" />
 <link rel="canonical" href="https://jotanytime.com/" />
 <link rel="icon" href="favicon.ico" />
@@ -14,18 +14,18 @@
 <meta property="og:site_name" content="jotanytime" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:url" content="https://jotanytime.com/" />
-<meta property="og:title" content="jotanytime — 随手记，回头整理，落计划" />
-<meta property="og:description" content="语音或文字随手记，说了时间创建时自动落好计划；没想清楚的回头整理，多端同步不漏一件事。" />
+<meta property="og:title" content="jotanytime — 脑子用来想事，别用来记事" />
+<meta property="og:description" content="一句话随手记，说了时间自动建好日程；回头整理，到点提醒，多端同步。免费试用 30 天。" />
 <meta property="og:image" content="https://jotanytime.com/media/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="jotanytime — 随手记，回头整理，落计划" />
+<meta property="og:image:alt" content="jotanytime — 脑子用来想事，别用来记事" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="jotanytime — 随手记，回头整理，落计划" />
-<meta name="twitter:description" content="语音或文字随手记，说了时间自动落计划，回头整理，多端同步。" />
+<meta name="twitter:title" content="jotanytime — 脑子用来想事，别用来记事" />
+<meta name="twitter:description" content="一句话随手记，说了时间自动建好日程；回头整理，到点提醒，多端同步。" />
 <meta name="twitter:image" content="https://jotanytime.com/media/og-cover.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jotanytime","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Android","url":"https://jotanytime.com/","image":"https://jotanytime.com/media/og-cover.png","description":"随手记，回头整理，落计划。语音或文字随手记，说了时间自动创建计划，多端同步。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"免费试用 1 个月，到期后只读，购买买断授权 ¥99 后恢复写入"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jotanytime","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Android","url":"https://jotanytime.com/","image":"https://jotanytime.com/media/og-cover.png","description":"脑子用来想事，别用来记事。语音或文字随手记，说了时间自动建好日程，回头整理，到点提醒，多端同步。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"免费试用 30 天，到期后只读，购买买断授权 ¥99 后恢复写入"}}
 </script>
 <style>
   :root {
@@ -123,6 +123,18 @@
   .card p { margin:0; color:var(--muted); font-size:14px; }
   .muted { color:var(--muted); }
 
+  .pain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .pain-card { border:1px solid var(--border); border-radius:16px; padding:24px; background:var(--card); }
+  .pain-time { font-size:12px; font-weight:700; color:var(--danger); letter-spacing:.06em; }
+  .pain-card h3 { font-size:18px; margin:8px 0 8px; line-height:1.4; }
+  .pain-card p { margin:0; font-size:14px; color:var(--muted); }
+  .turn { margin:30px auto 0; max-width:720px; text-align:center; font-size:19px; font-weight:600; line-height:1.7; }
+  .turn em { font-style:normal; color:var(--accent); }
+  .story-time { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+    background:var(--soft); padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .value-line { margin:18px 0 0; font-size:15px; color:var(--muted); }
+  .value-line strong { color:var(--fg); }
+
   .price-card { border:1px solid var(--border); border-radius:16px; padding:28px; background:var(--card); }
   .price { font-size:36px; font-weight:700; letter-spacing:-.02em; margin:8px 0 4px; }
   .price small { font-size:14px; font-weight:400; color:var(--muted); }
@@ -155,13 +167,13 @@
   .hide { display:none !important; }
 
   @media (max-width:860px) {
-    .steps, .grid-4 { grid-template-columns:repeat(2,1fr); }
+    .steps, .grid-4, .pain-grid { grid-template-columns:repeat(2,1fr); }
     .showcase { grid-template-columns:1fr; gap:24px; }
     .dl-grid { grid-template-columns:repeat(2,1fr); }
     .nav-links { display:none; }
   }
   @media (max-width:560px) {
-    .steps, .grid-4, .dl-grid { grid-template-columns:1fr; }
+    .steps, .grid-4, .pain-grid, .dl-grid { grid-template-columns:1fr; }
     section { padding:48px 0; }
     .hero { padding:44px 0 24px; }
   }
@@ -185,47 +197,72 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="badge">随手记 · 语音或文字 · 回头整理 · 落计划</span>
-    <h1>随手记，<br />回头整理，<em>落计划。</em></h1>
-    <p class="sub">想到什么，语音说一句或打一行字先记下来；没想清楚就放收件箱，等有空再整理。<br />说了时间，创建时就自动落好计划，不用手选日期。</p>
+    <span class="badge">一句话随手记 · 说了时间自动建好 · 免费试用 30 天</span>
+    <h1>脑子用来想事，<br /><em>别用来记事。</em></h1>
+    <p class="sub">开会、开车、做饭时突然想起的事，说一句就记下来；说了时间，创建时自动建好日程。<br />空了再整理，到点会提醒，重要的事一件都不漏。</p>
     <div class="cta">
-      <a class="btn primary" href="#download">免费下载 jotanytime</a>
-      <a class="btn" href="#demo">看 32 秒演示</a>
+      <a class="btn primary" href="#download">免费下载，马上用</a>
+      <a class="btn" href="#demo">看 28 秒故事</a>
     </div>
 
     <div class="video-wrap" id="demo">
-      <div class="video-bar"><i></i><i></i><i></i><span>jotanytime — 32 秒看懂怎么用</span><span>点击画面可暂停 / 播放</span></div>
-      <video id="promo" src="media/promo.mp4?v=20261227c" poster="media/promo-poster.jpg?v=20261227c"
-        autoplay muted loop playsinline preload="metadata" aria-label="jotanytime 产品使用演示视频"></video>
+      <div class="video-bar"><i></i><i></i><i></i><span>jotanytime — 28 秒，看懂怎么不再漏事</span><span>点击画面可暂停 / 播放</span></div>
+      <video id="promo" src="media/promo.mp4?v=20261227f" poster="media/promo-poster.jpg?v=20261227f"
+        autoplay muted loop playsinline preload="metadata" aria-label="jotanytime 产品故事演示视频"></video>
       <div class="video-cap">
-        <span>随手记（语音 / 文字）→ 说了时间自动落计划 → 回头整理 → 到点完成</span>
-        <a href="media/promo.mp4?v=20261227c" download>下载演示视频</a>
+        <span>漏事的痛 → 一句话接住 → 说了时间自动建好 → 回头整理 → 到点完成</span>
+        <a href="media/promo.mp4?v=20261227f" download>下载演示视频</a>
       </div>
     </div>
   </div>
 
-  <section id="how" style="background:var(--card)">
+  <section id="pain" style="background:var(--card)">
     <div class="wrap">
-      <h2>先记，再理，再排 —— 三步不打断思路</h2>
-      <p class="section-sub"><strong>随手记</strong>接住念头，<strong>回头整理</strong>想清楚，<strong>落计划</strong>排好时间；说了时间就自动落好。</p>
+      <h2>不是你记性差，是太忙了</h2>
+      <p class="section-sub">那些「等会儿再记」的事，往往就丢在转身的那一秒。</p>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-time">09:12 · 刚开完会</div>
+          <h3>想起「给王总回电话」</h3>
+          <p>手头正忙，想着等下再记；一进下一个会，就彻底忘了。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-time">15:40 · 翻备忘录</div>
+          <h3>记了 87 条，却找不到</h3>
+          <p>只记下一句话，没归到项目、没定哪天做，等于没管住。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-time">周六早上 · 拍大腿</div>
+          <h3>「周五前交」已经过期</h3>
+          <p>没排进时间的事，最后总要用一次失误来提醒自己。</p>
+        </div>
+      </div>
+      <p class="turn">你缺的不是自律，<em>是一个在念头出现那一秒就接住它的地方</em>。</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>先接住，再理清，再排好 —— 全程不打断你</h2>
+      <p class="section-sub">不用当场想清楚分类和日期。<strong>随手记</strong>把念头接住，<strong>说了时间</strong>直接建好日程，<strong>回头整理</strong>再排得明明白白。</p>
       <div class="steps">
         <div class="step-card">
-          <div class="step-num">01 · 随手记</div>
-          <h3>语音或文字，先记下来</h3>
-          <p>走路、开会、做饭时想到什么，点一下麦克风说一句，或敲一行字。不用当场想清楚分类和日期。</p>
-          <div class="example">「记一下，下周跟客户聊聊续约」 <span class="arrow">→</span><strong>收件箱</strong></div>
+          <div class="step-num">01 · 先接住</div>
+          <h3>腾不出手时，说一句就行</h3>
+          <p>走路、开会、做饭时突然想到什么，点一下麦克风说一句，或敲一行字。没想清楚也没关系，先别让它丢。</p>
+          <div class="example">「记一下，下周跟客户聊聊续约」 <span class="arrow">→</span><strong>收件箱，替你兜着</strong></div>
         </div>
         <div class="step-card">
-          <div class="step-num">02 · 回头整理</div>
-          <h3>有空再归拢、想清楚</h3>
-          <p>空了打开收件箱，把零散记录归到项目、合并想法、定下计划与截止。一开始没想清楚，完全没关系。</p>
+          <div class="step-num">02 · 说了时间，直接建好</div>
+          <h3>连日期都不用点</h3>
+          <p>话里带了「下周五」「明天下午三点」，创建时就自动排进计划或截止；计划和截止分开显示，逾期会标红浮顶。</p>
+          <div class="example">「给我创建下周五的和客户见面日程」 <span class="arrow">→</span><strong>计划 下周五 · ✓ 已创建</strong></div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03 · 回头整理</div>
+          <h3>有空两分钟，理得清清楚楚</h3>
+          <p>空了打开收件箱，把零散记录归到项目、定下先后。一开始没想清楚，完全没关系，整理随时都能补。</p>
           <div class="example">给王总回电话 <span class="arrow">→</span><strong>项目「客户」· 计划 下周五</strong></div>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03 · 落计划</div>
-          <h3>说了时间，自动建好</h3>
-          <p>随手记时话里带了时间，创建就自动写进计划（或截止），不必手选日期；回头补排也只要点一下。</p>
-          <div class="example">「给我创建下周五的和客户见面日程」 <span class="arrow">→</span><strong>计划 下周五</strong></div>
         </div>
       </div>
     </div>
@@ -234,8 +271,8 @@
   <section id="voice">
     <div class="wrap showcase">
       <div>
-        <h2>语音或文字，说了时间就自动落计划</h2>
-        <p class="section-sub">没提时间的进收件箱，回头整理；提了时间的创建即排好，不用手选。</p>
+        <h2>一句话，说了时间直接建好</h2>
+        <p class="section-sub">没提时间的进收件箱，回头整理；提了时间的创建即排好，不用切页面、不用手选日期。</p>
         <div class="voice-box">
           <div class="voice-item">
             <div class="voice-line"><span class="mic">🎙</span><span>记一下，下周跟客户聊聊续约</span></div>
@@ -276,32 +313,36 @@
 
   <section id="features" style="background:var(--card)">
     <div class="wrap">
-      <h2>简单，但靠得住</h2>
-      <p class="section-sub">不打断你当下在做的事，只在需要时把事安排明白。</p>
+      <h2>从想起，到做完，一天都不用额外费劲</h2>
+      <p class="section-sub">jotanytime 不要求你改变习惯，只在每个容易漏事的瞬间接住你。</p>
       <div class="grid-4">
-        <div class="card"><h3>随手记：语音或文字</h3><p>点一下麦克风说一句，或敲一行字；走路、开会、做饭都能记。</p></div>
-        <div class="card"><h3>说了时间自动落计划</h3><p>「下周五」「明天下午三点」自动识别并建好，不用手选日期。</p></div>
-        <div class="card"><h3>回头整理，再排计划</h3><p>没想清楚的进收件箱，有空再归项目、定计划与截止。</p></div>
-        <div class="card"><h3>本地优先，多端同步</h3><p>断网照记、联网自动同步；到点提醒，做完归档，数据可导出。</p></div>
+        <div class="card"><span class="story-time">09:12 · 通勤路上</span><h3>突然想起，说一句</h3><p>「下周跟客户聊续约」→ 收件箱接住，不用停车、不用打开电脑。</p></div>
+        <div class="card"><span class="story-time">14:30 · 会议间隙</span><h3>带时间的话，自动排好</h3><p>「明天下午三点交报告」→ 直接建好明天 15:00，转身继续开会。</p></div>
+        <div class="card"><span class="story-time">19:40 · 睡前两分钟</span><h3>回头一理，心里踏实</h3><p>把零散记录归到项目、定下先后，明天要做什么一目了然。</p></div>
+        <div class="card"><span class="story-time">次日 09:00 · 到点</span><h3>提醒、完成、归档</h3><p>该做的事自己出现，勾选完成进日志；手机记的电脑也能看到。</p></div>
       </div>
+      <p class="value-line"><strong>本地优先，多端同步</strong> · 断网也能记，联网自动跟上；到点提醒，做完归档，数据随时可导出。</p>
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <h2>先免费试用 1 个月</h2>
-      <p class="section-sub">注册后免费试用 30 天，全功能可写；到期后转为<strong>只读</strong>，数据仍可查看与导出，购买授权后恢复写入。不订阅、不锁数据。</p>
-      <div class="price-card plan" style="max-width:520px">
-        <span class="badge">永久授权</span>
-        <div class="price">¥99 <small>一次性</small></div>
-        <div class="muted" style="font-size:13px">含 50 次云端 AI 整理额度</div>
+      <h2>一次漏掉的客户约定，就不止 ¥99。</h2>
+      <p class="section-sub">把脑子腾出来做真正重要的事。<strong>先免费试用 30 天</strong>，全功能可写；觉得离不开了，再一次性买断。不订阅、不锁数据。</p>
+      <div class="price-card plan" style="max-width:540px">
+        <span class="badge">永久授权 · 一次买断</span>
+        <div class="price">¥99 <small>一次性，后续不再付费</small></div>
+        <div class="muted" style="font-size:13px">含 50 次云端 AI 整理额度 · 30 天试用期内免费体验全部能力</div>
         <ul>
-          <li>Windows / macOS / Android 全功能</li>
-          <li>多端同步 · 最多 3 台设备</li>
-          <li>语音输入、自然语言排期、浮窗、日历同步</li>
-          <li>导出 JSON / Markdown / ICS</li>
+          <li>Windows / macOS / Android 全功能，最多 3 台设备同步</li>
+          <li>语音随手记、说时间自动建日程、回头整理</li>
+          <li>浮窗速记、到点提醒、日历同步、离线照记</li>
+          <li>数据随时可导出 JSON / Markdown / ICS；到期转只读，不锁数据</li>
         </ul>
-        <button class="btn primary" id="buy-lifetime">购买买断</button>
+        <div class="cta">
+          <a class="btn primary" href="#download">免费下载，先试 30 天</a>
+          <button class="btn" id="buy-lifetime">购买买断</button>
+        </div>
         <p class="note" style="margin-top:12px">在线支付暂未开放；已有激活码请在 jotanytime App → 设置 → 激活码兑换。纯本机离线使用不受账号试用期限制。</p>
       </div>
     </div>
@@ -340,6 +381,8 @@
   <section id="faq" class="faq">
     <div class="wrap">
       <h2>常见问题</h2>
+      <details><summary>我已经用备忘录 / 便签了，为什么还要 jotanytime？</summary><p>备忘录只接住一句话，不会懂「下周五」、不会自动排进日程、不会到点提醒，也不会帮你回头归到项目。jotanytime 把「记下 → 排期 → 提醒 → 完成」一次做完，不让念头停在列表里。</p></details>
+      <details><summary>一开始没想清楚，记了会不会一直堆着？</summary><p>不会。收件箱只是临时兜底，空了花两分钟归到项目、定下计划与截止即可；说了时间的话创建时就自动排好，连整理都省了。</p></details>
       <details><summary>一开始没想清楚怎么分类、哪天做，能先记吗？</summary><p>能，这正是 jotanytime 的做法：随手用语音或文字记一句就进收件箱，回头有空再整理、归项目、排计划。</p></details>
       <details><summary>随手记时说了时间，还要自己选日期吗？</summary><p>不用。语音或文字里说了「下周五」「明天下午三点」，创建时就自动落进计划时间；「周五前交」这类自动进截止日期；没提时间的进收件箱，不会丢。</p></details>
       <details><summary>手机和电脑能看到同一份任务吗？</summary><p>能。改动先写本地，联网后自动同步到最多 3 台设备；离线也能正常记。</p></details>
@@ -352,7 +395,7 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div>© 2026 jotanytime · 随手记，不漏掉 · 支持：<a href="mailto:jotanytime@163.com">jotanytime@163.com</a></div>
+    <div>© 2026 jotanytime · 脑子用来想事，别用来记事 · 支持：<a href="mailto:jotanytime@163.com">jotanytime@163.com</a></div>
     <div><a href="privacy.html">隐私政策</a> · <a href="terms.html">用户协议</a> · <a href="https://jotanytime.com/downloads/">安装包列表</a> · <a href="#top">回到顶部</a></div>
   </div>
 </footer>
