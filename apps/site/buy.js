@@ -19,10 +19,20 @@
     e.classList.toggle('hide', !msg);
   };
   const fetchJSON = async (url, init = {}, timeoutMs = 12000) => {
-    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+    let res;
+    try {
+      res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+    } catch (err) {
+      if (err?.name === 'TimeoutError') throw new Error('连接超时，请检查网络后重试');
+      throw new Error('无法连接服务器，请检查网络后重试');
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(data.error_description || data.msg || data.error || `请求失败（${res.status}）`);
+      const raw = data.error_description || data.msg || data.error || '';
+      if (/invalid_credentials|invalid login credentials/i.test(raw)) {
+        throw new Error('邮箱或密码不正确，请重试');
+      }
+      throw new Error(raw || `请求失败（${res.status}）`);
     }
     return { res, data };
   };
