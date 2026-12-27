@@ -1,0 +1,13 @@
+{
+  "name": "jotanytime — 随手记，回头整理，落计划",
+  "short_name": "jotanytime",
+  "description": "语音或文字随手记，说了时间自动落计划，回头整理，多端同步。",
+  "start_url": "https://jotanytime.com/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f6bff",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "favicon.ico", "sizes": "48x48", "type": "image/x-icon" }
+  ]
+}
