@@ -5,7 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>jotanytime — 随手记，回头整理，落计划</title>
 <meta name="description" content="jotanytime 随手记：语音或文字随时随地先记下来，回头再整理成计划；说了时间，创建时自动落好计划不用手选。多端同步，不漏一件事。支持 Windows、macOS、Android。" />
+<meta name="theme-color" content="#2f6bff" />
+<link rel="canonical" href="https://jotanytime.com/" />
 <link rel="icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="jotanytime" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://jotanytime.com/" />
+<meta property="og:title" content="jotanytime — 随手记，回头整理，落计划" />
+<meta property="og:description" content="语音或文字随手记，说了时间创建时自动落好计划；没想清楚的回头整理，多端同步不漏一件事。" />
+<meta property="og:image" content="https://jotanytime.com/media/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="jotanytime — 随手记，回头整理，落计划" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="jotanytime — 随手记，回头整理，落计划" />
+<meta name="twitter:description" content="语音或文字随手记，说了时间自动落计划，回头整理，多端同步。" />
+<meta name="twitter:image" content="https://jotanytime.com/media/og-cover.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jotanytime","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Android","url":"https://jotanytime.com/","image":"https://jotanytime.com/media/og-cover.png","description":"随手记，回头整理，落计划。语音或文字随手记，说了时间自动创建计划，多端同步。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"免费试用 1 个月，到期后只读，购买买断授权 ¥99 后恢复写入"}}
+</script>
 <style>
   :root {
     --bg:#fff; --fg:#16181d; --muted:#5f6673; --border:#e6e8ee;
@@ -268,8 +289,8 @@
 
   <section id="pricing">
     <div class="wrap">
-      <h2>一次买断</h2>
-      <p class="section-sub">不订阅、不锁数据。先免费下载使用，需要时再激活。</p>
+      <h2>先免费试用 1 个月</h2>
+      <p class="section-sub">注册后免费试用 30 天，全功能可写；到期后转为<strong>只读</strong>，数据仍可查看与导出，购买授权后恢复写入。不订阅、不锁数据。</p>
       <div class="price-card plan" style="max-width:520px">
         <span class="badge">永久授权</span>
         <div class="price">¥99 <small>一次性</small></div>
@@ -281,7 +302,7 @@
           <li>导出 JSON / Markdown / ICS</li>
         </ul>
         <button class="btn primary" id="buy-lifetime">购买买断</button>
-        <p class="note" style="margin-top:12px">在线支付暂未开放；已有激活码请在 jotanytime App → 设置 → 激活码兑换。</p>
+        <p class="note" style="margin-top:12px">在线支付暂未开放；已有激活码请在 jotanytime App → 设置 → 激活码兑换。纯本机离线使用不受账号试用期限制。</p>
       </div>
     </div>
   </section>
@@ -289,7 +310,7 @@
   <section id="download" style="background:var(--card)">
     <div class="wrap">
       <h2>下载 jotanytime</h2>
-      <p class="section-sub">桌面端 <strong>0.2.31</strong> · Android <strong>0.2.8</strong> · 免费下载安装</p>
+      <p class="section-sub">桌面端 <strong>0.2.32</strong> · Android <strong>0.2.8</strong> · 免费下载安装</p>
       <div class="dl-grid">
         <div class="card">
           <h3>Windows</h3>
@@ -323,15 +344,16 @@
       <details><summary>随手记时说了时间，还要自己选日期吗？</summary><p>不用。语音或文字里说了「下周五」「明天下午三点」，创建时就自动落进计划时间；「周五前交」这类自动进截止日期；没提时间的进收件箱，不会丢。</p></details>
       <details><summary>手机和电脑能看到同一份任务吗？</summary><p>能。改动先写本地，联网后自动同步到最多 3 台设备；离线也能正常记。</p></details>
       <details><summary>计划时间和截止日期有什么区别？</summary><p>「计划」是打算哪天做，「截止」是必须哪天前完成。两者分开显示，逾期会自动标红并浮到顶部。</p></details>
-      <details><summary>数据能带走吗？</summary><p>可以。桌面端「导出数据」支持 JSON 全量备份、Markdown 和日历 ICS；删除账号会清空云端数据。</p></details>
+      <details><summary>试用 1 个月结束后会怎样？</summary><p>注册后免费试用 30 天，到期未购买会转为只读：仍可查看、导出和同步读取已有任务，只是不能新建或编辑；购买授权并兑换激活码后立即恢复写入。纯本机离线使用不受账号试用期限制。</p></details>
+      <details><summary>数据能带走吗？</summary><p>可以。桌面端「导出数据」支持 JSON 全量备份、Markdown 和日历 ICS；只读状态下同样可导出；删除账号会清空云端数据。</p></details>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap footer-inner">
-    <div>© 2026 jotanytime · 随手记，不漏掉</div>
-    <div><a href="privacy.html">隐私政策</a> · <a href="https://jotanytime.com/downloads/">安装包列表</a> · <a href="#top">回到顶部</a></div>
+    <div>© 2026 jotanytime · 随手记，不漏掉 · 支持：<a href="mailto:jotanytime@163.com">jotanytime@163.com</a></div>
+    <div><a href="privacy.html">隐私政策</a> · <a href="terms.html">用户协议</a> · <a href="https://jotanytime.com/downloads/">安装包列表</a> · <a href="#top">回到顶部</a></div>
   </div>
 </footer>
 
@@ -364,7 +386,8 @@
   </div>
 </div>
 
-<script src="config.js?v=20261227c"></script>
+<script src="config.js?v=20261227d"></script>
+<script src="track.js?v=20261227d" defer></script>
 <script>
   (function () {
     var v = document.getElementById('promo');
