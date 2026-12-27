@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>运行概况 — jotanytime</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.ico" />
+<style>
+  :root{--bg:#fff;--fg:#16181d;--muted:#5f6673;--border:#e6e8ee;--card:#f6f7fa;--accent:#2f6bff;--green:#16a34a}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:36px 24px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  .muted{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+  .card{border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--card)}
+  .card .k{font-size:13px;color:var(--muted)}
+  .card .v{font-size:28px;font-weight:700;margin-top:4px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{color:var(--muted);font-weight:600}
+  select{border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--fg)}
+  @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="muted" href="./">← 返回官网</a>
+  <h1>运行概况</h1>
+  <p class="muted">仅展示匿名聚合计数与时长，不含任何任务内容 · 数据源：/api/metrics/summary</p>
+  <p style="margin:18px 0">统计窗口：<select id="days"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select> <span id="status" class="muted"></span></p>
+
+  <div class="grid" id="kpis"></div>
+
+  <h2>下载来源</h2><table id="downloads"><thead><tr><th>平台</th><th>点击数</th></tr></thead><tbody></tbody></table>
+  <h2>任务创建方式</h2><table id="sources"><thead><tr><th>输入方式</th><th>次数</th></tr></thead><tbody></tbody></table>
+  <h2>留存与时长</h2><table id="retention"><tbody></tbody></table>
+  <h2>按端会话时长</h2><table id="sessions"><thead><tr><th>平台</th><th>会话数</th><th>平均时长(秒)</th><th>累计时长(小时)</th></tr></thead><tbody></tbody></table>
+  <h2>每日趋势</h2><table id="daily"><thead><tr><th>日期</th><th>官网访问</th><th>下载点击</th><th>App 启动</th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function cell(tbody,rows){tbody.innerHTML=rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="4" class="muted">暂无数据</td></tr>'}
+  function esc(s){return String(s==null?'-':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function load(){
+    $('status').textContent='加载中…';
+    fetch('/api/metrics/summary?days='+$('days').value,{headers:{'X-Metrics-Token':''}})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+      .then(function(d){
+        $('status').textContent='更新于 '+new Date().toLocaleString('zh-CN');
+        var e=d.events||{}, ret=d.retention||{};
+        var totalDownloads=(d.downloads||[]).reduce(function(a,b){return a+Number(b.n||0)},0);
+        var kpis=[
+          ['官网访问',e.web_view||0],
+          ['下载点击',totalDownloads],
+          ['App 启动',e.app_open||0],
+          ['创建任务',e.task_create||0]
+        ];
+        $('kpis').innerHTML=kpis.map(function(k){return '<div class="card"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>'}).join('');
+        cell($('downloads').querySelector('tbody'),(d.downloads||[]).map(function(x){return [esc(x.target),x.n]}));
+        cell($('sources').querySelector('tbody'),(d.taskSources||[]).map(function(x){return [esc(x.source||'普通'),x.n]}));
+        cell($('retention').querySelector('tbody'),[
+          ['活跃主体数',ret.subjects||0],
+          ['平均活跃天数',ret.avg_active_days||0],
+          ['首次到末次平均跨度(天)',ret.avg_span_days||0],
+          ['回访主体(≥2天)',ret.returned||0],
+          ['7 日活动主体',ret.retained_7d||0]
+        ]);
+        cell($('sessions').querySelector('tbody'),(d.sessions||[]).map(function(x){return [esc(x.platform),x.sessions,x.avg_session_sec,(Number(x.total_session_sec||0)/3600).toFixed(1)]}));
+        cell($('daily').querySelector('tbody'),(d.daily||[]).slice().reverse().map(function(x){return [x.d,x.views,x.downloads,x.opens]}));
+      })
+      .catch(function(err){$('status').textContent='读取失败：'+err.message});
+  }
+  $('days').addEventListener('change',load);
+  load();
+})();
+</script>
+</body>
+</html>
