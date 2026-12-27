@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>隐私政策 — jotanytime</title>
+<meta name="description" content="jotanytime 隐私政策：我们收集哪些数据、语音识别与 AI 整理如何处理、统计埋点范围、数据保存与删除方式。" />
+<link rel="canonical" href="https://jotanytime.com/privacy.html" />
+<link rel="icon" href="favicon.ico" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:title" content="隐私政策 — jotanytime" />
+<meta property="og:description" content="jotanytime 如何收集、使用与保护你的数据。" />
+<meta property="og:url" content="https://jotanytime.com/privacy.html" />
+<meta property="og:image" content="https://jotanytime.com/media/og-cover.png" />
+<style>
+  :root{--bg:#fff;--fg:#1f2328;--muted:#6b7280;--border:#e5e7eb;--card:#f7f8fa}
+  @media (prefers-color-scheme: dark){:root{--bg:#1c1c1e;--fg:#f2f2f7;--muted:#9ca3af;--border:#2f3033;--card:#232326}}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 24px 72px}
+  h1{font-size:28px;letter-spacing:-.01em;margin:0 0 6px}
+  .muted{color:var(--muted);font-size:13px}
+  h2{font-size:18px;margin:34px 0 8px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card)}
+  a{color:inherit}
+  code{background:var(--card);padding:1px 5px;border-radius:4px}
+  ul,ol{padding-left:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="muted" href="./">← 返回 jotanytime</a>
+  <h1>隐私政策</h1>
+  <p class="muted">生效日期：2026-12-27 · 版本 v2 · 适用产品：jotanytime 官网、桌面端（Windows / macOS）、Android 端</p>
+  <p>jotanytime（以下简称"我们"）是一款跨端随手记与待办安排应用。本政策说明我们收集哪些数据、为什么收集、存放在哪里、如何保护以及你如何控制。我们坚持本地优先、最少收集：不收集通讯录、位置、相册、健康数据，也不接入任何广告 SDK。</p>
+
+  <h2>一、我们收集什么、用来做什么</h2>
+  <table>
+    <tr><th>数据类别</th><th>具体字段</th><th>何时收集</th><th>用途</th></tr>
+    <tr><td>账号信息</td><td>邮箱地址、密码哈希、试用期截止日</td><td>注册 / 登录</td><td>账号身份、30 天试用与授权校验、重要通知</td></tr>
+    <tr><td>任务与组织数据</td><td>任务标题、备注、计划时间、截止日期、标签、清单、项目、排序、完成状态</td><td>你创建、编辑或同步任务时</td><td>提供随手记、回头整理、落计划与多端同步功能</td></tr>
+    <tr><td>设备与授权信息</td><td>设备标识、平台、设备名称、最后活跃时间、绑定设备数、授权码兑换记录</td><td>登录后或兑换授权时</td><td>设备数量限制（最多 3 台）、授权校验与安全审计</td></tr>
+    <tr><td>通知设置</td><td>推送令牌与提醒开关</td><td>你主动开启通知时</td><td>发送任务到点提醒</td></tr>
+    <tr><td>语音输入</td><td>麦克风录音、识别后的文字</td><td>你主动点击麦克风时</td><td>把口述转成文字并按语义自动创建任务</td></tr>
+    <tr><td>云端 AI 整理</td><td>你主动提交给「AI 整理」的文本</td><td>仅当你已开通 AI 额度并开启云端整理时</td><td>由模型拆分为多条待办建议</td></tr>
+    <tr><td>订单与支付</td><td>订单号、金额、支付状态、激活码、兑换账号</td><td>你购买或兑换激活码时</td><td>发放与核对授权、售后与对账；不收集银行卡号</td></tr>
+    <tr><td>使用统计（见第三节）</td><td>匿名标识、事件类型、平台、版本、会话时长、功能使用次数</td><td>访问官网或使用 App 时</td><td>统计下载量、功能使用与留存时长，改进产品</td></tr>
+    <tr><td>客服沟通</td><td>你主动发送的邮件内容与邮箱</td><td>你联系我们时</td><td>答疑与故障处理</td></tr>
+  </table>
+
+  <h2>二、语音识别与 AI 整理如何处理</h2>
+  <ul>
+    <li><b>语音识别</b>：macOS 端使用系统自带的 Speech Framework 与麦克风权限，由操作系统完成语音识别；系统可能按 Apple 的设备/云端策略处理音频。我们<b>不保存录音文件</b>，只接收识别后的文字，用于本地自然语言解析（识别日期、自动创建计划或截止）并随任务同步。首次点击麦克风会弹出系统授权，可随时在「系统设置 → 隐私与安全性」撤回。</li>
+    <li><b>自然语言时间解析</b>：标题、计划时间、截止日期的解析默认在设备本地完成，不上传原文给第三方模型。</li>
+    <li><b>云端 AI 整理</b>：仅在你已开通 AI 额度且主动触发时，把你输入的文本发送至我们配置的 OpenAI 兼容模型接口用于拆分待办；我们不用你的内容训练模型，也不把任务内容用于广告。可在设置中随时关闭云端整理，关闭后仅使用本地规则。</li>
+  </ul>
+
+  <h2>三、使用统计与留存时长（埋点范围）</h2>
+  <p>为了解下载转化、功能使用情况与用户留存时长，我们在官网与 App 中记录<b>不含任务内容</b>的统计事件：</p>
+  <ul>
+    <li><b>官网</b>：页面访问、来源页面、下载按钮点击（平台）、购买/演示按钮点击、页面停留时长。</li>
+    <li><b>App</b>：启动与会话时长、创建/完成任务次数、输入方式（语音 / 文字 / 快捷录入）、是否自动识别出计划或截止、授权与只读状态变化。</li>
+  </ul>
+  <p>统计使用随机生成的匿名标识（<code>anon_id</code>），登录后可关联到你的账号以计算跨设备留存；<b>绝不上传</b>任务标题、备注、标签名、清单名、输入原文、语音音频或邮箱以外的个人身份信息。统计事件仅用于内部产品改进，不共享给广告商。</p>
+  <p><b>关闭方式</b>：如不希望参与统计，可发送邮件至 <a class="mailto" href="mailto:jotanytime@163.com">jotanytime@163.com</a> 申请关闭（我们会在账号与匿名标识维度停止采集），或在后续版本使用 App 设置中的「使用统计」开关。</p>
+
+  <h2>四、数据存在哪里</h2>
+  <ul>
+    <li><b>设备本地</b>：任务在本地缓存（SQLite / 本地存储），本地优先写入，断网也能记；会话凭据保存在操作系统钥匙串（macOS Keychain / Windows DPAPI），不以明文落盘。</li>
+    <li><b>云端数据库与账号</b>：Supabase（PostgreSQL / Auth，承载账号、任务同步、授权与统计事件）。</li>
+    <li><b>安装包、更新清单与官网</b>：阿里云韩国首尔节点（<code>jotanytime.com</code>），包含官网静态页面、安装包下载与统计汇总接口。</li>
+    <li><b>统计汇总</b>：服务端按事件聚合后供运营查看，仅展示计数与时长，不展示任务内容。</li>
+  </ul>
+
+  <h2>五、试用、只读与付费</h2>
+  <p>注册账号后享有 <b>30 天免费试用</b>，试用期内可正常使用全部写入功能。试用期结束且未购买有效授权时，账号转为<b>只读</b>：仍可查看、浏览、导出与同步读取已有数据，但不能新建、编辑、完成或删除任务；购买买断授权并兑换激活码后立即恢复写入。纯本机离线使用（不登录云账号）不受账号试用期限制，数据仅保存在本机。</p>
+
+  <h2>六、我们如何使用与共享</h2>
+  <ol>
+    <li>提供、维护随手记、整理、排计划与多端同步功能；</li>
+    <li>校验购买授权、管理设备数量、处理支付与售后；</li>
+    <li>在你主动开启时调用第三方模型完成「AI 整理」；</li>
+    <li>统计下载、使用与留存时长以改进产品；</li>
+    <li>处理故障、安全审计与客服请求。</li>
+  </ol>
+  <p>除下列必要第三方服务外，我们不出售、出租或与广告商共享你的个人信息。</p>
+
+  <h2>七、第三方服务</h2>
+  <table>
+    <tr><th>服务</th><th>涉及数据</th><th>场景</th></tr>
+    <tr><td>Supabase</td><td>账号、任务、授权、统计事件</td><td>账号认证、云端同步、授权校验</td></tr>
+    <tr><td>Apple Speech Framework（macOS 系统能力）</td><td>麦克风音频与识别请求</td><td>仅在你点击麦克风时由系统处理</td></tr>
+    <tr><td>模型提供方（OpenAI 兼容接口）</td><td>你主动提交的文本</td><td>仅已开通并开启云端 AI 整理时</td></tr>
+    <tr><td>微信支付</td><td>订单号、金额、支付状态</td><td>官网与桌面端扫码购买（开通后）</td></tr>
+    <tr><td>阿里云（韩国首尔节点）</td><td>官网访问与统计事件、下载记录</td><td>官网托管、安装包分发与统计汇总</td></tr>
+  </table>
+
+  <h2>八、你的权利</h2>
+  <ul>
+    <li><b>导出</b>：桌面端「导出数据」支持 JSON 全量备份、Markdown 与日历 ICS；只读状态下仍可导出。</li>
+    <li><b>删除</b>：App 内「设置 → 删除账号」会永久删除账号、云端任务、清单、标签、订单与统计关联记录；本机缓存可在卸载应用时一并清除。</li>
+    <li><b>撤回同意</b>：麦克风/语音识别权限可在系统设置撤回；云端 AI 整理可在 App 设置关闭；统计可邮件申请关闭。</li>
+    <li><b>查询与更正</b>：可通过下方邮箱请求查询、更正或删除与你相关的个人数据，我们会在 15 个工作日内答复。</li>
+  </ul>
+
+  <h2>九、数据安全与保存期限</h2>
+  <p>传输全程使用 HTTPS，密码仅以哈希形式保存，会话凭据使用系统钥匙串。任务数据在账号存续期间保存；删除账号后云端数据按第七节与第九节所述永久清除；统计事件以聚合计数形式保留用于产品分析，不含任务正文。我们会采取合理技术措施防止未授权访问、泄露与篡改，但互联网传输无法保证绝对安全。</p>
+
+  <h2>十、儿童</h2>
+  <p>jotanytime 不面向 13 岁以下（或当地法律规定的未成年人年龄以下）用户。若你发现未成年人提供了个人信息，请联系我们删除。</p>
+
+  <h2>十一、联系我们</h2>
+  <p>邮箱：<a href="mailto:jotanytime@163.com" id="contact">jotanytime@163.com</a></p>
+
+  <h2>十二、政策更新</h2>
+  <p>重大变更会在官网、App 内或邮件通知，并更新本页生效日期。继续使用即表示接受更新后的政策。</p>
+</div>
+<script src="config.js?v=20261227d"></script>
+<script src="track.js?v=20261227d" defer></script>
+<script>
+  const email = window.TASKFLOW_CONFIG?.supportEmail;
+  const el = document.getElementById('contact');
+  if (email && el) { el.textContent = email; el.href = 'mailto:' + email; }
+</script>
+</body>
+</html>
