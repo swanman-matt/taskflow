@@ -53,7 +53,7 @@
     if (id.indexOf('mac-x64') >= 0) return 'mac-x64';
     if (id.indexOf('mac') >= 0) return 'mac-arm64';
     if (id.indexOf('win') >= 0) return 'windows';
-    if (id.indexOf('android') >= 0) return 'android';
+    if (id.indexOf('android') >= 0 || id === 'dl-cn' || id === 'dl-global') return 'android';
     return id;
   }
 
