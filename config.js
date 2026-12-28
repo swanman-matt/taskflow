@@ -16,14 +16,14 @@ window.TASKFLOW_CONFIG = {
   supabaseUrl: 'https://wwhzxakxxjzzoejfjkxa.supabase.co',
   supabaseAnonKey: 'sb_publishable_8DQAyhzAhhsiORoqYWvyqQ_qCiWSxrc',
 
-  // 下载地址：Windows / macOS 桌面端 0.2.33，Android 0.2.11；三端均统一 jotanytime 命名与图标
+  // 下载地址：Windows / macOS 桌面端 0.2.34，Android 0.2.12；三端均统一 jotanytime 命名与图标
   downloads: {
-    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.33/jotanytime-0.2.33-mac-arm64.dmg',
-    macX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.33/jotanytime-0.2.33-mac-x64.dmg',
-    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.33/jotanytime-0.2.33-win-x64-portable.exe',
-    androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.11-android/jotanytime-0.2.11-android-arm64.apk',
+    macArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.34/jotanytime-0.2.34-mac-arm64.dmg',
+    macX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.34/jotanytime-0.2.34-mac-x64.dmg',
+    windowsX64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.34/jotanytime-0.2.34-win-x64-portable.exe',
+    androidArm64: 'https://github.com/swanman-matt/taskflow/releases/download/v0.2.12-android/jotanytime-0.2.12-android-arm64.apk',
     // Android 国内下载源：韩国节点 HTTPS；android.html 的二维码和「国内用户」按钮用这个。
-    androidCn: 'https://jotanytime.com/downloads/jotanytime-0.2.11-android-arm64.apk',
+    androidCn: 'https://jotanytime.com/downloads/jotanytime-0.2.12-android-arm64.apk',
     iosTestFlight: '',
   },
 
