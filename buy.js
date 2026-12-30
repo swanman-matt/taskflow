@@ -139,7 +139,7 @@
     const planNote = $('buy-plan-note');
     if (planNote) {
       planNote.textContent =
-        kind === 'ai_addon' ? 'AI 额度包 · ¥12 / 200 次' : '买断 · ¥99（含 50 次 AI 额度）';
+        kind === 'ai_addon' ? 'AI 额度包 · ¥12 / 200 次' : '买断 · $49（含 50 次 AI 额度）';
     }
     $('buy-pay')?.classList.add('hide');
     $('buy-code-wrap')?.classList.add('hide');
@@ -168,7 +168,9 @@
     }
   }
 
-  bind('buy-lifetime', 'click', () => openBuy('lifetime'));
+  // 已接入 Creem 收银台：买断按钮为直达链接，不需要再弹登录/微信支付流程。
+  // 若 checkoutUrl 未配置，则回退到旧的弹窗逻辑。
+  if (!cfg.checkoutUrl) bind('buy-lifetime', 'click', () => openBuy('lifetime'));
   bind('buy-close', 'click', closeBuy);
   if (overlay) overlay.addEventListener('click', (e) => { if (e.target === overlay) closeBuy(); });
   document.addEventListener('keydown', (e) => {
