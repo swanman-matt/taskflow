@@ -9,8 +9,9 @@ window.TASKFLOW_CONFIG = {
   // 2026-12-21：已迁韩国首尔节点（43.108.50.171），jotanytime.com 解析到该节点并启用
   // Let's Encrypt HTTPS（有效期至 2027-03-21，自动续期）。见 docs/ops/韩国节点部署记录-2026-12-21.md。
   // 服务端 CORS_ORIGINS 已含 https://jotanytime.com 与 https://swanman-matt.github.io。
-  // 微信支付仍未配置（wechatConfigured:false），购买页继续显示「在线支付暂未开放」。
+  // 微信支付未启用，买断收款已切到 Creem（产品 prod_2SnSGAupIrNMctcaYGg3Wu，$49 一次性买断）。
   apiBase: 'https://jotanytime.com',
+  checkoutUrl: 'https://www.creem.io/payment/prod_2SnSGAupIrNMctcaYGg3Wu',
 
   // Supabase 公开配置（与服务端 / App 用的同一套）
   supabaseUrl: 'https://wwhzxakxxjzzoejfjkxa.supabase.co',
