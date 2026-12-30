@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="一句话随手记，说了时间自动建好日程；回头整理，到点提醒，多端同步。" />
 <meta name="twitter:image" content="https://jotanytime.com/media/og-cover.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jotanytime","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Android","url":"https://jotanytime.com/","image":"https://jotanytime.com/media/og-cover.png","description":"脑子用来想事，别用来记事。语音或文字随手记，说了时间自动建好日程，回头整理，到点提醒，多端同步。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"免费试用 30 天，到期后只读，购买买断授权 ¥99 后恢复写入"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"jotanytime","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Android","url":"https://jotanytime.com/","image":"https://jotanytime.com/media/og-cover.png","description":"脑子用来想事，别用来记事。语音或文字随手记，说了时间自动建好日程，回头整理，到点提醒，多端同步。","offers":{"@type":"Offer","price":"49","priceCurrency":"USD","description":"免费试用 30 天，到期后只读，购买买断授权 $49 后恢复写入"}}
 </script>
 <style>
   :root {
@@ -356,11 +356,11 @@
 
   <section id="pricing">
     <div class="wrap">
-      <h2>一次漏掉的客户约定，就不止 ¥99。</h2>
+      <h2>一次漏掉的客户约定，就不止 $49。</h2>
       <p class="section-sub">把脑子腾出来做真正重要的事。<strong>先免费试用 30 天</strong>，全功能可写；觉得离不开了，再一次性买断。不订阅、不锁数据。</p>
       <div class="price-card plan" style="max-width:540px">
         <span class="badge">永久授权 · 一次买断</span>
-        <div class="price">¥99 <small>一次性，后续不再付费</small></div>
+        <div class="price">$49 <small>一次性，后续不再付费</small></div>
         <div class="muted" style="font-size:13px">含 50 次云端 AI 整理额度 · 30 天试用期内免费体验全部能力</div>
         <ul>
           <li>Windows / macOS / Android 全功能，最多 3 台设备同步</li>
@@ -370,9 +370,9 @@
         </ul>
         <div class="cta">
           <a class="btn primary" href="#download">免费下载，先试 30 天</a>
-          <button class="btn" id="buy-lifetime">购买买断</button>
+          <a class="btn" id="buy-lifetime" href="https://www.creem.io/payment/prod_2SnSGAupIrNMctcaYGg3Wu" target="_blank" rel="noopener">购买买断 · $49</a>
         </div>
-        <p class="note" style="margin-top:12px">在线支付暂未开放；已有激活码请在 jotanytime App → 设置 → 激活码兑换。纯本机离线使用不受账号试用期限制。</p>
+        <p class="note" style="margin-top:12px">由 Creem 安全收银台完成付款，购买后立即生成许可证密钥；在 jotanytime App → 设置 → 激活码兑换即可解锁。纯本机离线使用不受账号试用期限制。</p>
       </div>
     </div>
   </section>
@@ -434,9 +434,9 @@
   <div class="dialog" role="dialog" aria-modal="true">
     <button class="close" id="buy-close" aria-label="关闭">×</button>
     <h3>购买 jotanytime</h3>
-    <p class="note" id="buy-plan-note">买断 · ¥99（含 50 次 AI 额度）</p>
+    <p class="note" id="buy-plan-note">买断 · $49（含 50 次 AI 额度）</p>
     <div id="buy-unavailable" class="hide">
-      <p class="note" id="buy-unavailable-note" style="margin:18px 0">在线支付暂未开放。<br />已有激活码？打开 jotanytime App → 设置 → 激活码兑换即可。</p>
+      <p class="note" id="buy-unavailable-note" style="margin:18px 0">请通过 <a href="https://www.creem.io/payment/prod_2SnSGAupIrNMctcaYGg3Wu" target="_blank" rel="noopener">Creem 收银台</a> 完成 $49 一次性买断。<br />已有激活码？打开 jotanytime App → 设置 → 激活码兑换即可。</p>
     </div>
     <div id="buy-login" class="hide">
       <div class="field"><label for="buy-email">登录邮箱</label><input id="buy-email" type="email" autocomplete="username" /></div>
@@ -458,7 +458,7 @@
   </div>
 </div>
 
-<script src="config.js?v=20261227d"></script>
+<script src="config.js?v=20261230a"></script>
 <script src="track.js?v=20261227e" defer></script>
 <script>
   (function () {
@@ -467,6 +467,6 @@
   })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
-<script src="buy.js?v=20261227" defer></script>
+<script src="buy.js?v=20261230a" defer></script>
 </body>
 </html>
